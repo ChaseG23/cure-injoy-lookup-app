@@ -107,6 +107,19 @@
        color: #ffffff;
        text-decoration: underline;
      }
+.warning-banner {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 16px 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  border: 3px solid #ef5350;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  text-align: center;
+  line-height: 1.6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
 
      .logo {
        width: 100%;

@@ -7,9 +7,10 @@ function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const API_KEY = 'pat5Hnk6Af3RRMVXN.33495214ed089b43018ea47aaf21aa1f09de095b93b5c3ffe1568ba359603f43'; // Your Airtable API key
-  const BASE_ID = 'app0d9qD1QbWwWpRT';
-  const TABLE_NAME = 'tbljveyyXwa2YDhsr';
+  // Environment variables - these come from Vercel settings
+  const API_KEY = process.env.REACT_APP_AIRTABLE_API_KEY;
+  const BASE_ID = process.env.REACT_APP_AIRTABLE_BASE_ID || 'app0d9qD1QbWwWpRT';
+  const TABLE_NAME = process.env.REACT_APP_AIRTABLE_TABLE_NAME || 'tbljveyyXwa2YDhsr';
 
   const handleSearch = async () => {
     setLoading(true);
@@ -40,6 +41,11 @@ function App() {
     <div className="App">
       <img src="/cureinjoy-logo.png" alt="CureInjoy Logo" className="logo" />
       <h1>Cure Injoy Batch Lookup</h1>
+ {/* Warning Banner - Top of Page */}
+      <div className="warning-banner">
+        <strong>⚠️ Important Warning:</strong><br />
+        Using marijuana during pregnancy could cause birth defects or other health issues to your unborn child.
+      </div>
       <div className="search-container">
         <input
           type="text"
@@ -102,6 +108,21 @@ function App() {
                     </>
                   )}
                   {!result['PDF2'] && <p>No Test Results Available</p>}
+                </div>
+                <div className="pdf-item">
+                  {result['PDF3'] && (
+                    <>
+                      <img
+                        src={result['PDF3'][0].thumbnails?.large?.url || result['PDF3'][0].url}
+                        alt="Additional Results Preview"
+                        className="pdf-preview"
+                      />
+                      <a href={result['PDF3'][0].url} target="_blank" rel="noopener noreferrer">
+                        View Additional Results
+                      </a>
+                    </>
+                  )}
+                  {!result['PDF3'] && <p>No Additional Results Available</p>}
                 </div>
               </div>
             </>
